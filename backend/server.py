@@ -90,7 +90,10 @@ async def create_mood_entry(mood_data: MoodEntryCreate):
         mood_dict = mood_data.dict()
         mood_dict["date"] = mood_data.date.isoformat()
         mood_obj = MoodEntry(**mood_dict)
-        await db.mood_entries.insert_one(mood_obj.dict())
+        # Convert the mood object to dict and ensure date is string for MongoDB
+        mood_doc = mood_obj.dict()
+        mood_doc["date"] = mood_data.date.isoformat()
+        await db.mood_entries.insert_one(mood_doc)
     
     return mood_obj
 
