@@ -13,6 +13,8 @@ import csv
 import io
 from fastapi.responses import StreamingResponse
 
+import utils.transport
+import utils.session
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
